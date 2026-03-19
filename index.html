@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>রাজনৈতিক পোস্টার মেকার - পশ্চিমবঙ্গ</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Tiro+Bangla:ital@0;1&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --saffron: #FF6B00;
+    --deep-green: #006400;
+    --wb-blue: #003580;
+    --gold: #FFD700;
+    --crimson: #DC143C;
+    --white: #FFFFFF;
+    --dark: #0A0A0A;
+    --light-bg: #F5F0E8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Hind Siliguri', sans-serif;
+    background: #0d0d1a;
+    min-height: 100vh;
+    color: #fff;
+    overflow-x: hidden;
+  }
+
+  /* Animated background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 20% 20%, rgba(255,107,0,0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(0,53,128,0.2) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, rgba(220,20,60,0.1) 0%, transparent 60%);
+    z-index: 0;
+  }
+
+  .app-container {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  header {
+    text-align: center;
+    padding: 30px 0 20px;
+    border-bottom: 2px solid rgba(255,215,0,0.3);
+    margin-bottom: 30px;
+  }
+
+  header h1 {
+    font-family: 'Tiro Bangla', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    background: linear-gradient(135deg, #FFD700, #FF6B00, #FFD700);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+    letter-spacing: 2px;
+  }
+
+  header p {
+    color: rgba(255,255,255,0.6);
+    margin-top: 8px;
+    font-size: 0.95rem;
+  }
+
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  @media (max-width: 768px) {
+    .main-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Form Panel */
+  .form-panel {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,215,0,0.2);
+    border-radius: 16px;
+    padding: 24px;
+    backdrop-filter: blur(10px);
+  }
+
+  .form-panel h2 {
+    font-family: 'Tiro Bangla', serif;
+    color: #FFD700;
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .form-group {
+    margin-bottom: 16px;
+  }
+
+  label {
+    display: block;
+    color: rgba(255,255,255,0.8);
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+
+  input, textarea, select {
+    width: 100%;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: #fff;
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: 0.95rem;
+    transition: border-color 0.3s, background 0.3s;
+    outline: none;
+  }
+
+  input:focus, textarea:focus, select:focus {
+    border-color: #FFD700;
+    background: rgba(255,215,0,0.08);
+  }
+
+  select option { background: #1a1a2e; color: #fff; }
+  textarea { resize: vertical; min-height: 80px; }
+
+  .color-scheme-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .scheme-btn {
+    padding: 10px 6px;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    transition: all 0.2s;
+    text-align: center;
+  }
+
+  .scheme-btn.active { border-color: #FFD700; transform: scale(1.05); }
+
+  .scheme-trinamool { background: linear-gradient(135deg, #28a745, #fff); color: #006400; }
+  .scheme-bjp { background: linear-gradient(135deg, #FF6B00, #006400); color: #fff; }
+  .scheme-left { background: linear-gradient(135deg, #DC143C, #8B0000); color: #FFD700; }
+  .scheme-congress { background: linear-gradient(135deg, #0066cc, #fff, #006600); color: #003580; }
+  .scheme-custom1 { background: linear-gradient(135deg, #FFD700, #FF6B00); color: #000; }
+  .scheme-custom2 { background: linear-gradient(135deg, #003580, #FFD700); color: #FFD700; }
+
+  .upload-area {
+    border: 2px dashed rgba(255,215,0,0.4);
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+  }
+
+  .upload-area:hover { border-color: #FFD700; background: rgba(255,215,0,0.05); }
+  .upload-area input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .upload-area .icon { font-size: 2rem; margin-bottom: 8px; }
+  .upload-area p { color: rgba(255,255,255,0.6); font-size: 0.85rem; }
+
+  .generate-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #FFD700, #FF6B00);
+    border: none;
+    border-radius: 10px;
+    color: #000;
+    font-family: 'Tiro Bangla', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 8px;
+    letter-spacing: 1px;
+  }
+
+  .generate-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(255,215,0,0.4); }
+  .generate-btn:active { transform: translateY(0); }
+
+  /* Poster Panel */
+  .poster-panel {
+    position: sticky;
+    top: 20px;
+  }
+
+  .poster-panel h2 {
+    font-family: 'Tiro Bangla', serif;
+    color: #FFD700;
+    margin-bottom: 16px;
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  #posterCanvas {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    display: block;
+  }
+
+  .download-btn {
+    width: 100%;
+    padding: 12px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px;
+    color: #fff;
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .download-btn:hover { background: rgba(255,215,0,0.2); border-color: #FFD700; }
+
+  /* AI badge */
+  .ai-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, rgba(255,107,0,0.2), rgba(0,53,128,0.2));
+    border: 1px solid rgba(255,215,0,0.3);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 0.75rem;
+    color: #FFD700;
+    margin-top: 8px;
+  }
+
+  .loading-overlay {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    border-radius: 12px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 10;
+  }
+
+  .loading-overlay.active { display: flex; }
+
+  .spinner {
+    width: 40px; height: 40px;
+    border: 3px solid rgba(255,215,0,0.2);
+    border-top-color: #FFD700;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .canvas-wrapper { position: relative; }
+
+  .slogan-box {
+    background: rgba(255,215,0,0.1);
+    border: 1px solid rgba(255,215,0,0.3);
+    border-radius: 8px;
+    padding: 10px;
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.7);
+    min-height: 50px;
+  }
+
+  .ai-slogan-btn {
+    width: 100%;
+    padding: 10px;
+    background: linear-gradient(135deg, rgba(0,53,128,0.6), rgba(220,20,60,0.4));
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px;
+    color: #fff;
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .ai-slogan-btn:hover { border-color: #FFD700; background: rgba(255,215,0,0.15); }
+
+  .tab-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .tab-btn {
+    flex: 1;
+    padding: 8px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    color: rgba(255,255,255,0.6);
+    cursor: pointer;
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: 0.8rem;
+    transition: all 0.2s;
+  }
+
+  .tab-btn.active {
+    background: rgba(255,215,0,0.15);
+    border-color: #FFD700;
+    color: #FFD700;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<div class="app-container">
+  <header>
+    <h1>🏛️ রাজনৈতিক পোস্টার মেকার</h1>
+    <p>পশ্চিমবঙ্গ নির্বাচনী প্রচার — AI চালিত পোস্টার তৈরি করুন</p>
+    <span class="ai-badge">✨ Powered by Claude AI</span>
+  </header>
+
+  <div class="main-grid">
+    <!-- Form -->
+    <div class="form-panel">
+      <h2>📋 বিস্তারিত তথ্য</h2>
+
+      <div class="tab-row">
+        <button class="tab-btn active" onclick="setTab('basic')">মূল তথ্য</button>
+        <button class="tab-btn" onclick="setTab('style')">স্টাইল</button>
+        <button class="tab-btn" onclick="setTab('ai')">AI সহায়তা</button>
+      </div>
+
+      <div id="tab-basic">
+        <div class="form-group">
+          <label>প্রার্থীর নাম (বাংলায়)</label>
+          <input type="text" id="candidateName" placeholder="যেমন: অরিন্দম চক্রবর্তী" value="অরিন্দম চক্রবর্তী">
+        </div>
+        <div class="form-group">
+          <label>পদের নাম</label>
+          <input type="text" id="candidatePost" placeholder="যেমন: বিধানসভা প্রার্থী" value="বিধানসভা প্রার্থী">
+        </div>
+        <div class="form-group">
+          <label>কেন্দ্রের নাম</label>
+          <input type="text" id="constituency" placeholder="যেমন: কলকাতা উত্তর" value="কলকাতা উত্তর">
+        </div>
+        <div class="form-group">
+          <label>দলের নাম</label>
+          <input type="text" id="partyName" placeholder="যেমন: তৃণমূল কংগ্রেস" value="তৃণমূল কংগ্রেস">
+        </div>
+        <div class="form-group">
+          <label>স্লোগান</label>
+          <textarea id="slogan" placeholder="নির্বাচনী স্লোগান লিখুন...">মানুষের সেবাই আমার ধর্ম, উন্নয়নই আমার লক্ষ্য</textarea>
+        </div>
+        <div class="form-group">
+          <label>যোগাযোগ নম্বর (ঐচ্ছিক)</label>
+          <input type="text" id="phone" placeholder="৯৮৩৬XXXXXX">
+        </div>
+        <div class="form-group">
+          <label>প্রার্থীর ছবি</label>
+          <div class="upload-area" id="uploadArea">
+            <input type="file" accept="image/*" onchange="handleImageUpload(event)">
+            <div class="icon">📷</div>
+            <p id="uploadText">ক্লিক করুন বা ছবি টেনে আনুন</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-style" style="display:none">
+        <div class="form-group">
+          <label>রঙের প্রকরণ</label>
+          <div class="color-scheme-grid">
+            <button class="scheme-btn scheme-trinamool active" onclick="setScheme('trinamool', this)">তৃণমূল</button>
+            <button class="scheme-btn scheme-bjp" onclick="setScheme('bjp', this)">বিজেপি</button>
+            <button class="scheme-btn scheme-left" onclick="setScheme('left', this)">বামফ্রন্ট</button>
+            <button class="scheme-btn scheme-congress" onclick="setScheme('congress', this)">কংগ্রেস</button>
+            <button class="scheme-btn scheme-custom1" onclick="setScheme('custom1', this)">উৎসব</button>
+            <button class="scheme-btn scheme-custom2" onclick="setScheme('custom2', this)">রাজকীয়</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>পোস্টার টেমপ্লেট</label>
+          <select id="template" onchange="renderPoster()">
+            <option value="modern">আধুনিক ব্যানার</option>
+            <option value="classic">ক্লাসিক পোস্টার</option>
+            <option value="diagonal">তির্যক ডিজাইন</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>পটভূমি</label>
+          <select id="bgStyle" onchange="renderPoster()">
+            <option value="gradient">গ্রেডিয়েন্ট</option>
+            <option value="solid">সলিড</option>
+            <option value="pattern">প্যাটার্ন</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="tab-ai" style="display:none">
+        <div class="form-group">
+          <label>AI দিয়ে স্লোগান তৈরি করুন</label>
+          <div class="form-group">
+            <input type="text" id="aiTopic" placeholder="মূল বিষয় লিখুন (যেমন: কৃষি, শিক্ষা, উন্নয়ন)">
+          </div>
+          <button class="ai-slogan-btn" onclick="generateAISlogan()">
+            <span>✨</span> AI দিয়ে স্লোগান তৈরি করুন
+          </button>
+          <div class="slogan-box" id="aiSloganOutput">AI স্লোগান এখানে দেখাবে...</div>
+          <button class="ai-slogan-btn" id="useSloganBtn" style="display:none; margin-top:6px" onclick="useAISlogan()">
+            ✅ এই স্লোগান ব্যবহার করুন
+          </button>
+        </div>
+        <div class="form-group" style="margin-top:16px">
+          <label>AI দিয়ে বক্তব্য তৈরি</label>
+          <button class="ai-slogan-btn" onclick="generateAISpeech()">
+            🎤 ছোট প্রচারণামূলক বক্তব্য তৈরি করুন
+          </button>
+          <div class="slogan-box" id="aiSpeechOutput" style="min-height:80px">বক্তব্য এখানে দেখাবে...</div>
+        </div>
+      </div>
+
+      <button class="generate-btn" onclick="renderPoster()">🖼️ পোস্টার তৈরি করুন</button>
+    </div>
+
+    <!-- Poster Preview -->
+    <div class="poster-panel">
+      <h2>🖼️ পোস্টার প্রিভিউ</h2>
+      <div class="canvas-wrapper">
+        <canvas id="posterCanvas" width="600" height="800"></canvas>
+        <div class="loading-overlay" id="loadingOverlay">
+          <div class="spinner"></div>
+          <p style="color:#FFD700; font-family:'Hind Siliguri'">তৈরি হচ্ছে...</p>
+        </div>
+      </div>
+      <button class="download-btn" onclick="downloadPoster()">
+        ⬇️ পোস্টার ডাউনলোড করুন (PNG)
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+const ANTHROPIC_API = "https://api.anthropic.com/v1/messages";
+
+let currentScheme = 'trinamool';
+let uploadedImage = null;
+let generatedSlogan = '';
+
+const schemes = {
+  trinamool: { primary: '#006400', secondary: '#FFFFFF', accent: '#28a745', text: '#FFFFFF', dark: '#004d00' },
+  bjp: { primary: '#FF6B00', secondary: '#006400', accent: '#FFD700', text: '#FFFFFF', dark: '#cc5500' },
+  left: { primary: '#DC143C', secondary: '#FFD700', accent: '#8B0000', text: '#FFFFFF', dark: '#8B0000' },
+  congress: { primary: '#0066cc', secondary: '#FFFFFF', accent: '#006600', text: '#FFFFFF', dark: '#004499' },
+  custom1: { primary: '#FFD700', secondary: '#FF6B00', accent: '#FFA500', text: '#000000', dark: '#cc9900' },
+  custom2: { primary: '#003580', secondary: '#FFD700', accent: '#001a40', text: '#FFFFFF', dark: '#002060' }
+};
+
+function setTab(tab) {
+  ['basic','style','ai'].forEach(t => {
+    document.getElementById('tab-'+t).style.display = t===tab ? 'block' : 'none';
+  });
+  document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+    btn.classList.toggle('active', ['basic','style','ai'][i] === tab);
+  });
+}
+
+function setScheme(name, el) {
+  currentScheme = name;
+  document.querySelectorAll('.scheme-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  renderPoster();
+}
+
+function handleImageUpload(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    const img = new Image();
+    img.onload = () => { uploadedImage = img; renderPoster(); };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+  document.getElementById('uploadText').textContent = '✅ ' + file.name;
+}
+
+function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+  const words = text.split(' ');
+  let line = '';
+  let lines = [];
+  for (let w of words) {
+    const test = line + w + ' ';
+    if (ctx.measureText(test).width > maxWidth && line !== '') {
+      lines.push(line.trim());
+      line = w + ' ';
+    } else { line = test; }
+  }
+  if (line) lines.push(line.trim());
+  lines.forEach((l, i) => ctx.fillText(l, x, y + i * lineHeight));
+  return lines.length;
+}
+
+function drawRoundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x+r, y);
+  ctx.lineTo(x+w-r, y);
+  ctx.quadraticCurveTo(x+w, y, x+w, y+r);
+  ctx.lineTo(x+w, y+h-r);
+  ctx.quadraticCurveTo(x+w, y+h, x+w-r, y+h);
+  ctx.lineTo(x+r, y+h);
+  ctx.quadraticCurveTo(x, y+h, x, y+h-r);
+  ctx.lineTo(x, y+r);
+  ctx.quadraticCurveTo(x, y, x+r, y);
+  ctx.closePath();
+}
+
+function renderPoster() {
+  const canvas = document.getElementById('posterCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = 600, H = 800;
+  const s = schemes[currentScheme];
+
+  const name = document.getElementById('candidateName').value || 'প্রার্থীর নাম';
+  const post = document.getElementById('candidatePost').value || 'পদের নাম';
+  const constituency = document.getElementById('constituency').value || 'কেন্দ্রের নাম';
+  const party = document.getElementById('partyName').value || 'দলের নাম';
+  const slogan = document.getElementById('slogan').value || 'আপনার স্লোগান';
+  const phone = document.getElementById('phone').value;
+  const template = document.getElementById('template').value;
+  const bgStyle = document.getElementById('bgStyle').value;
+
+  ctx.clearRect(0, 0, W, H);
+
+  // Background
+  if (bgStyle === 'gradient') {
+    const grad = ctx.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, s.dark);
+    grad.addColorStop(0.5, s.primary);
+    grad.addColorStop(1, s.dark);
+    ctx.fillStyle = grad;
+  } else if (bgStyle === 'solid') {
+    ctx.fillStyle = s.primary;
+  } else {
+    const grad2 = ctx.createRadialGradient(W/2, H/2, 50, W/2, H/2, W);
+    grad2.addColorStop(0, s.primary);
+    grad2.addColorStop(1, s.dark);
+    ctx.fillStyle = grad2;
+  }
+  ctx.fillRect(0, 0, W, H);
+
+  // Pattern overlay
+  if (bgStyle === 'pattern') {
+    ctx.save();
+    ctx.globalAlpha = 0.07;
+    for (let i = 0; i < W; i += 30) {
+      for (let j = 0; j < H; j += 30) {
+        ctx.fillStyle = s.accent;
+        ctx.beginPath();
+        ctx.arc(i, j, 8, 0, Math.PI*2);
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
+  // Diagonal accent
+  if (template === 'diagonal') {
+    ctx.save();
+    ctx.globalAlpha = 0.15;
+    ctx.fillStyle = s.accent;
+    ctx.beginPath();
+    ctx.moveTo(0, H*0.3);
+    ctx.lineTo(W, 0);
+    ctx.lineTo(W, H*0.5);
+    ctx.lineTo(0, H*0.8);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // Top header bar
+  const headerGrad = ctx.createLinearGradient(0, 0, W, 0);
+  headerGrad.addColorStop(0, s.accent);
+  headerGrad.addColorStop(0.5, s.secondary === '#FFFFFF' ? 'rgba(255,255,255,0.9)' : s.secondary);
+  headerGrad.addColorStop(1, s.accent);
+  ctx.fillStyle = headerGrad;
+  ctx.fillRect(0, 0, W, 80);
+
+  // Party name in header
+  ctx.fillStyle = s.primary;
+  ctx.font = `bold 28px 'Bebas Neue', sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.fillText(party.toUpperCase(), W/2, 50);
+
+  // Constituency strip
+  ctx.fillStyle = s.dark;
+  ctx.fillRect(0, 80, W, 40);
+  ctx.fillStyle = s.secondary === '#FFFFFF' ? '#FFD700' : s.secondary;
+  ctx.font = `600 18px 'Hind Siliguri', sans-serif`;
+  ctx.fillText(`⭐ ${constituency} ⭐`, W/2, 107);
+
+  // Candidate photo area
+  const photoX = W/2 - 110, photoY = 140, photoW = 220, photoH = 260;
+  
+  // Photo shadow
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,0.6)';
+  ctx.shadowBlur = 20;
+  ctx.shadowOffsetY = 8;
+  drawRoundRect(ctx, photoX-4, photoY-4, photoW+8, photoH+8, 14);
+  ctx.fillStyle = s.dark;
+  ctx.fill();
+  ctx.restore();
+
+  // Photo border
+  const borderGrad = ctx.createLinearGradient(photoX, photoY, photoX+photoW, photoY+photoH);
+  borderGrad.addColorStop(0, s.secondary === '#FFFFFF' ? '#FFD700' : s.secondary);
+  borderGrad.addColorStop(1, s.accent);
+  drawRoundRect(ctx, photoX-4, photoY-4, photoW+8, photoH+8, 14);
+  ctx.strokeStyle = borderGrad;
+  ctx.lineWidth = 4;
+  ctx.stroke();
+
+  // Photo or placeholder
+  ctx.save();
+  drawRoundRect(ctx, photoX, photoY, photoW, photoH, 12);
+  ctx.clip();
+  if (uploadedImage) {
+    const imgAspect = uploadedImage.width / uploadedImage.height;
+    const boxAspect = photoW / photoH;
+    let dx, dy, dw, dh;
+    if (imgAspect > boxAspect) { dh = photoH; dw = dh*imgAspect; dx = photoX-(dw-photoW)/2; dy = photoY; }
+    else { dw = photoW; dh = dw/imgAspect; dx = photoX; dy = photoY-(dh-photoH)/2; }
+    ctx.drawImage(uploadedImage, dx, dy, dw, dh);
+  } else {
+    // Placeholder silhouette
+    const pg = ctx.createLinearGradient(photoX, photoY, photoX, photoY+photoH);
+    pg.addColorStop(0, s.secondary === '#FFFFFF' ? 'rgba(255,255,255,0.3)' : 'rgba(255,215,0,0.3)');
+    pg.addColorStop(1, 'rgba(0,0,0,0.3)');
+    ctx.fillStyle = pg;
+    ctx.fillRect(photoX, photoY, photoW, photoH);
+    ctx.fillStyle = 'rgba(255,255,255,0.2)';
+    ctx.font = '60px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('👤', W/2, photoY+140);
+    ctx.font = `14px 'Hind Siliguri'`;
+    ctx.fillStyle = 'rgba(255,255,255,0.5)';
+    ctx.fillText('ছবি আপলোড করুন', W/2, photoY+200);
+  }
+  ctx.restore();
+
+  // Name plate
+  const npGrad = ctx.createLinearGradient(40, 420, W-40, 420);
+  npGrad.addColorStop(0, s.dark);
+  npGrad.addColorStop(0.5, s.accent);
+  npGrad.addColorStop(1, s.dark);
+  drawRoundRect(ctx, 40, 420, W-80, 60, 10);
+  ctx.fillStyle = npGrad;
+  ctx.fill();
+  
+  ctx.fillStyle = s.secondary === '#FFFFFF' ? '#FFD700' : '#FFFFFF';
+  ctx.font = `bold 32px 'Tiro Bangla', serif`;
+  ctx.textAlign = 'center';
+  ctx.fillText(name, W/2, 460);
+
+  // Post
+  ctx.fillStyle = 'rgba(255,255,255,0.9)';
+  ctx.font = `500 20px 'Hind Siliguri', sans-serif`;
+  ctx.fillText(post, W/2, 505);
+
+  // Decorative divider
+  ctx.strokeStyle = s.secondary === '#FFFFFF' ? '#FFD700' : s.secondary;
+  ctx.lineWidth = 2;
+  ctx.setLineDash([8, 4]);
+  ctx.beginPath();
+  ctx.moveTo(60, 525); ctx.lineTo(W-60, 525);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Slogan box
+  drawRoundRect(ctx, 30, 535, W-60, 130, 12);
+  ctx.fillStyle = 'rgba(0,0,0,0.3)';
+  ctx.fill();
+  drawRoundRect(ctx, 30, 535, W-60, 130, 12);
+  ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+  ctx.lineWidth = 1;
+  ctx.stroke();
+
+  // Quotation marks
+  ctx.fillStyle = s.secondary === '#FFFFFF' ? 'rgba(255,215,0,0.4)' : 'rgba(255,255,255,0.3)';
+  ctx.font = `bold 60px 'Tiro Bangla', serif`;
+  ctx.textAlign = 'left';
+  ctx.fillText('"', 40, 575);
+
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `500 18px 'Hind Siliguri', sans-serif`;
+  ctx.textAlign = 'center';
+  wrapText(ctx, slogan, W/2, 565, W-120, 28);
+
+  // Bottom section
+  const bottomGrad = ctx.createLinearGradient(0, 690, 0, H);
+  bottomGrad.addColorStop(0, s.dark);
+  bottomGrad.addColorStop(1, 'rgba(0,0,0,0.9)');
+  ctx.fillStyle = bottomGrad;
+  ctx.fillRect(0, 690, W, H-690);
+
+  // Vote appeal
+  ctx.fillStyle = s.secondary === '#FFFFFF' ? '#FFD700' : s.secondary;
+  ctx.font = `bold 24px 'Tiro Bangla', serif`;
+  ctx.textAlign = 'center';
+  ctx.fillText('আমাদের ভোট দিন, উন্নয়ন নিশ্চিত করুন', W/2, 730);
+
+  // Contact
+  if (phone) {
+    ctx.fillStyle = 'rgba(255,255,255,0.7)';
+    ctx.font = `400 16px 'Hind Siliguri', sans-serif`;
+    ctx.fillText(`📞 ${phone}`, W/2, 758);
+  }
+
+  // Footer
+  ctx.fillStyle = s.accent;
+  ctx.fillRect(0, H-40, W, 40);
+  ctx.fillStyle = s.secondary === '#FFFFFF' ? '#000' : '#FFD700';
+  ctx.font = `600 14px 'Hind Siliguri', sans-serif`;
+  ctx.fillText(`${party} — ${constituency} | পশ্চিমবঙ্গ`, W/2, H-14);
+}
+
+async function generateAISlogan() {
+  const topic = document.getElementById('aiTopic').value || 'উন্নয়ন ও মানুষের সেবা';
+  const candidate = document.getElementById('candidateName').value || 'প্রার্থী';
+  const party = document.getElementById('partyName').value || 'দল';
+  const output = document.getElementById('aiSloganOutput');
+  
+  output.textContent = '⏳ তৈরি হচ্ছে...';
+
+  try {
+    const res = await fetch(ANTHROPIC_API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 200,
+        messages: [{
+          role: 'user',
+          content: `পশ্চিমবঙ্গের একটি রাজনৈতিক পোস্টারের জন্য বাংলায় একটি শক্তিশালী ও আকর্ষণীয় নির্বাচনী স্লোগান তৈরি করো। 
+          মূল বিষয়: ${topic}
+          প্রার্থীর নাম: ${candidate}
+          দলের নাম: ${party}
+          স্লোগান হবে ১-২ লাইনের, সহজবোধ্য, ছন্দময় ও অনুপ্রেরণামূলক। শুধু স্লোগানটাই দাও, কোনো ব্যাখ্যা নয়।`
+        }]
+      })
+    });
+    const data = await res.json();
+    generatedSlogan = data.content?.[0]?.text?.trim() || 'স্লোগান তৈরি করা যায়নি।';
+    output.textContent = generatedSlogan;
+    document.getElementById('useSloganBtn').style.display = 'flex';
+  } catch(e) {
+    output.textContent = '❌ সংযোগ ব্যর্থ হয়েছে।';
+  }
+}
+
+async function generateAISpeech() {
+  const candidate = document.getElementById('candidateName').value || 'প্রার্থী';
+  const constituency = document.getElementById('constituency').value || 'এলাকা';
+  const party = document.getElementById('partyName').value || 'দল';
+  const output = document.getElementById('aiSpeechOutput');
+  
+  output.textContent = '⏳ তৈরি হচ্ছে...';
+
+  try {
+    const res = await fetch(ANTHROPIC_API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 300,
+        messages: [{
+          role: 'user',
+          content: `পশ্চিমবঙ্গের নির্বাচনে ${candidate} (${party}, ${constituency}) এর জন্য একটি ছোট ও শক্তিশালী প্রচারণামূলক বক্তব্য বাংলায় লেখো। ৩-৪ বাক্যে সীমাবদ্ধ রাখো।`
+        }]
+      })
+    });
+    const data = await res.json();
+    output.textContent = data.content?.[0]?.text?.trim() || 'বক্তব্য তৈরি হয়নি।';
+  } catch(e) {
+    output.textContent = '❌ সংযোগ ব্যর্থ হয়েছে।';
+  }
+}
+
+function useAISlogan() {
+  if (generatedSlogan) {
+    document.getElementById('slogan').value = generatedSlogan;
+    renderPoster();
+    setTab('basic');
+  }
+}
+
+function downloadPoster() {
+  renderPoster();
+  const canvas = document.getElementById('posterCanvas');
+  const link = document.createElement('a');
+  const name = document.getElementById('candidateName').value || 'poster';
+  link.download = `${name}-পোস্টার.png`;
+  link.href = canvas.toDataURL('image/png', 1.0);
+  link.click();
+}
+
+// Auto-render on input changes
+document.querySelectorAll('input, textarea, select').forEach(el => {
+  el.addEventListener('input', () => renderPoster());
+});
+
+// Initial render
+window.onload = () => renderPoster();
+</script>
+</body>
+</html>
